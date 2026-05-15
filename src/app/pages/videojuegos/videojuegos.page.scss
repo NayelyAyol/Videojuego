@@ -1,0 +1,49 @@
+
+.game-card {
+  border-radius: 18px;
+  overflow: hidden;
+  color: white;
+  margin-bottom: 20px;
+
+  box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+
+.game-image {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+ion-card-title {
+  color: #ffffff;
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+ion-card-subtitle {
+  color: #bbbbbb;
+}
+
+.info {
+  margin-top: 10px;
+}
+
+.info p {
+  margin: 6px 0;
+  font-size: 15px;
+}
+
+.botones {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 18px;
+}
+
+ion-button {
+  flex: 1;
+  margin: 0 5px;
+}
+
+ion-fab-button {
+  font-size: 28px;
+}

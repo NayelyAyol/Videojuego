@@ -1,0 +1,93 @@
+<ion-header>
+  <ion-toolbar color="dark">
+    <ion-title>Catálogo de Videojuegos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-grid>
+
+    <ion-row>
+
+      <ion-col
+        size="12"
+        size-md="6"
+        size-lg="4"
+        *ngFor="let juego of videojuegos">
+
+        <ion-card>
+
+          <img
+            [src]="juego.imagen_url || 'assets/icon/no-image.png' "
+            alt='imagen'
+            class="game-image"
+          >
+
+          <ion-card-header>
+
+            <ion-card-title>
+              {{ juego.titulo }}
+            </ion-card-title>
+
+            <ion-card-subtitle>
+              {{ juego.plataforma }}
+            </ion-card-subtitle>
+
+          </ion-card-header>
+
+          <ion-card-content>
+
+            <div class="precio">
+              ${{ juego.precio }}
+            </div>
+
+            <div class="stock">
+              Stock: {{ juego.stock }}
+            </div>
+
+            <div class="categoria">
+              {{ juego.categoria }}
+            </div>
+
+            <div class="botones">
+
+              <ion-button
+                size="small"
+                color="warning"
+                [routerLink]="['/videojuegos-form', juego.id]">
+
+                Editar
+
+              </ion-button>
+
+              <ion-button
+                size="small"
+                color="danger"
+                (click)="eliminar(juego.id!)">
+
+                Eliminar
+
+              </ion-button>
+
+            </div>
+
+          </ion-card-content>
+
+        </ion-card>
+
+      </ion-col>
+
+    </ion-row>
+
+  </ion-grid>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+
+    <ion-fab-button color="success" routerLink="/videojuegos-form">
+      +
+    </ion-fab-button>
+
+  </ion-fab>
+
+</ion-content>
